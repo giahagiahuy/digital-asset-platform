@@ -1,0 +1,19 @@
+<h1>Available Assets</h1>
+
+<%= form_with url: purchases_path, method: :post, local: true do %>
+  <% @assets.each do |asset| %>
+    <div>
+      <%= check_box_tag "asset_ids[]", asset.id %>
+      <%= asset.title %> - <%= number_to_currency(asset.price) %>
+    </div>
+  <% end %>
+
+  <%= hidden_field_tag :as_user, params[:as_user] %>
+
+  <br>
+  <%= submit_tag "Purchase Selected", class: "btn btn-primary" %>
+<% end %>
+
+<hr>
+
+<%= paginate @assets, params: { as_user: params[:as_user] } %>

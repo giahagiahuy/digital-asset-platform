@@ -1,0 +1,13 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  username: postgres
+  password: 
+
+development:
+  <<: *default
+  database: digital_assets_development
+
+test:
+  <<: *default
+  database: digital_assets_test

@@ -1,0 +1,26 @@
+<h2>Your Purchases</h2>
+
+<% if @purchases %>
+  <% @purchases.each do |purchase| %>
+    <div>
+      <strong>Purchase ID: <%= purchase.id %></strong><br>
+
+      <% purchase.assets.each do |asset| %>
+        <li>
+          <%= asset.title %> —
+          <%= link_to "Download", download_path(asset_id: asset.id, as_user: current_user.email), method: :get %>
+        </li>
+      <% end %>
+    </div>
+    <hr>
+  <% end %>
+<% else %>
+  <div>
+      <strong>Your cart is currently empty</strong>
+  </div>
+<% end %>
+
+<hr>
+
+<%= paginate @purchases, params: { as_user: params[:as_user] } %>
+

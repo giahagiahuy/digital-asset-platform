@@ -1,0 +1,20 @@
+<h1>Welcome to the Digital Assets Platform</h1>
+<p>This is the homepage. Choose a role:</p>
+
+<h2>Creators</h2>
+<ul>
+  <% @creators.each do |creator| %>
+    <li>
+      <%= link_to "Go as #{creator.email}", import_form_assets_path(as_user: creator.email) %>
+    </li>
+  <% end %>
+</ul>
+
+<h2>Customers</h2>
+<ul>
+  <% @customers.each do |customer| %>
+    <li>
+      <%= link_to "Go as #{customer.email}", assets_path(as_user: customer.email) %>
+    </li>
+  <% end %>
+</ul>

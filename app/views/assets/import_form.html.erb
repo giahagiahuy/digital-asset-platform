@@ -1,0 +1,14 @@
+<h1>Bulk Import Assets</h1>
+
+<%= form_with url: bulk_import_assets_path(as_user: params[:as_user]), local: true, multipart: true do |form| %>
+  <div>
+    <%= form.label :file, "Upload JSON File:" %><br>
+    <%= form.file_field :file, accept: 'application/json' %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= form.submit "Upload & Import", class: "btn btn-primary" %>
+  </div>
+<% end %>
