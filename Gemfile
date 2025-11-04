@@ -8,7 +8,7 @@ gem "pg", "~> 1.1"                          # PostgreSQL for ActiveRecord
 gem "puma", ">= 5.0"                        # Web server
 
 # Background Jobs & Cache
-gem "sidekiq", "~> 7.2"
+gem "sidekiq", "~> 8.0"
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
